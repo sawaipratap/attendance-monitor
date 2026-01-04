@@ -1,0 +1,490 @@
+.onboarding-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-2xl) var(--spacing-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.onboarding-container::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -20%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(107, 142, 111, 0.15), transparent 70%);
+    border-radius: 50%;
+    animation: float 20s ease-in-out infinite;
+    z-index: 0;
+}
+
+.onboarding-container::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -20%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(107, 142, 111, 0.1), transparent 70%);
+    border-radius: 50%;
+    animation: float 15s ease-in-out infinite reverse;
+    z-index: 0;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(20px, -20px) scale(1.05);
+    }
+}
+
+/* Header with Logo */
+.onboarding-header {
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-2xl);
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+}
+
+.onboarding-header.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Progress Indicator */
+.progress-indicator {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: center;
+}
+
+.progress-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(107, 142, 111, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.progress-dot.active {
+    background: var(--color-primary);
+    box-shadow: 0 0 16px rgba(107, 142, 111, 0.5);
+}
+
+.progress-dot.active::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--color-primary);
+    opacity: 0.3;
+    animation: pulse-ring 2s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+
+    50% {
+        transform: scale(1.3);
+        opacity: 0;
+    }
+}
+
+/* Content */
+.onboarding-content {
+    max-width: 700px;
+    width: 100%;
+    z-index: 1;
+    position: relative;
+}
+
+.onboarding-header-text {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+}
+
+.onboarding-header-text.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.onboarding-title {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--color-text-primary);
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+    line-height: 1.2;
+}
+
+.title-icon {
+    color: var(--color-primary);
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+
+    0%,
+    100% {
+        transform: rotate(0deg) scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: rotate(180deg) scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+.onboarding-subtitle {
+    font-size: 18px;
+    color: var(--color-text-secondary);
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+/* Semester Grid */
+.semester-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-2xl);
+    opacity: 0;
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.4s;
+}
+
+.semester-grid.visible {
+    opacity: 1;
+}
+
+.semester-card {
+    padding: var(--spacing-xl);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid rgba(107, 142, 111, 0.2);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+    animation: cardEnter 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes cardEnter {
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.semester-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 16px 48px rgba(107, 142, 111, 0.2);
+    border-color: rgba(107, 142, 111, 0.4);
+}
+
+.semester-card.selected {
+    background: linear-gradient(135deg, rgba(107, 142, 111, 0.95), rgba(143, 188, 148, 0.95));
+    border-color: var(--color-primary);
+    transform: scale(1.05);
+    box-shadow: 0 12px 40px rgba(107, 142, 111, 0.4);
+}
+
+.semester-card.selected:hover {
+    transform: translateY(-8px) scale(1.08);
+}
+
+.semester-card.selected .semester-number,
+.semester-card.selected .semester-label {
+    color: white;
+}
+
+.selected-indicator {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    color: white;
+    animation: checkBounce 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes checkBounce {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+}
+
+.semester-number {
+    display: block;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-xs);
+    line-height: 1;
+    transition: all 0.3s ease;
+}
+
+.semester-card:hover .semester-number {
+    transform: scale(1.1);
+}
+
+.semester-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.semester-glowing-edge {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.semester-card:hover .semester-glowing-edge {
+    opacity: 0.6;
+}
+
+.semester-card.selected .semester-glowing-edge {
+    opacity: 1;
+}
+
+/* Actions */
+.onboarding-actions {
+    display: flex;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.6s;
+}
+
+.onboarding-actions.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.continue-button,
+.finish-button {
+    min-width: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    font-size: 18px;
+    box-shadow: 0 8px 32px rgba(107, 142, 111, 0.3);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.continue-button:hover,
+.finish-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(107, 142, 111, 0.4);
+}
+
+.button-arrow {
+    transition: transform 0.3s ease;
+}
+
+.continue-button:hover .button-arrow {
+    transform: translateX(4px);
+}
+
+.button-icon {
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+/* Complete Screen */
+.complete-screen {
+    text-align: center;
+}
+
+.completion-animation {
+    margin-bottom: var(--spacing-xl);
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.completion-animation.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.success-circle {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(107, 142, 111, 0.15), rgba(143, 188, 148, 0.15));
+    color: var(--color-primary);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(107, 142, 111, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 20px rgba(107, 142, 111, 0);
+    }
+}
+
+.onboarding-title.complete {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+}
+
+.onboarding-title.complete.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.complete-card {
+    padding: var(--spacing-2xl);
+    margin-bottom: var(--spacing-2xl);
+    text-align: left;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.4s;
+    border: 1px solid rgba(107, 142, 111, 0.2);
+}
+
+.complete-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.complete-text {
+    font-size: 17px;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-xl);
+    line-height: 1.7;
+    font-weight: 500;
+}
+
+.features-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--color-text-primary);
+    font-size: 16px;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: slideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.feature-item:nth-child(1) {
+    animation-delay: 0.6s;
+}
+
+.feature-item:nth-child(2) {
+    animation-delay: 0.7s;
+}
+
+.feature-item:nth-child(3) {
+    animation-delay: 0.8s;
+}
+
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.feature-item svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+    .onboarding-title {
+        font-size: 32px;
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+
+    .onboarding-subtitle {
+        font-size: 16px;
+    }
+
+    .semester-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-md);
+    }
+
+    .semester-card {
+        padding: var(--spacing-lg);
+    }
+
+    .semester-number {
+        font-size: 36px;
+    }
+
+    .continue-button,
+    .finish-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .semester-grid {
+        grid-template-columns: 1fr;
+    }
+}

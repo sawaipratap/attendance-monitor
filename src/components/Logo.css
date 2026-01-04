@@ -1,0 +1,65 @@
+.app-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.app-logo:hover {
+    transform: scale(1.05);
+}
+
+.logo-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.5s ease;
+}
+
+.app-logo:hover .logo-icon-wrapper {
+    transform: rotate(360deg);
+}
+
+.logo-icon {
+    color: var(--color-primary);
+    filter: drop-shadow(0 2px 4px rgba(107, 142, 111, 0.2));
+}
+
+.logo-text {
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--color-text-primary), var(--color-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+}
+
+/* Size variants */
+.app-logo.small {
+    font-size: 16px;
+    gap: 6px;
+}
+
+.app-logo.medium {
+    font-size: 24px;
+    gap: var(--spacing-sm);
+}
+
+.app-logo.large {
+    font-size: 32px;
+    gap: var(--spacing-md);
+}
+
+.app-logo.small .logo-text {
+    font-size: 16px;
+}
+
+.app-logo.medium .logo-text {
+    font-size: 24px;
+}
+
+.app-logo.large .logo-text {
+    font-size: 32px;
+}

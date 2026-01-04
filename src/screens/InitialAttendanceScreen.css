@@ -1,0 +1,357 @@
+.initial-attendance-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-2xl) var(--spacing-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.initial-attendance-container::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -20%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(107, 142, 111, 0.15), transparent 70%);
+    border-radius: 50%;
+    animation: float 20s ease-in-out infinite;
+    z-index: 0;
+}
+
+.initial-attendance-container::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -20%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(107, 142, 111, 0.1), transparent 70%);
+    border-radius: 50%;
+    animation: float 15s ease-in-out infinite reverse;
+    z-index: 0;
+}
+
+.initial-attendance-content {
+    max-width: 800px;
+    width: 100%;
+    z-index: 1;
+    position: relative;
+}
+
+.total-classes-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background: linear-gradient(135deg, rgba(107, 142, 111, 0.15), rgba(143, 188, 148, 0.15));
+    border-radius: var(--radius-lg);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-primary);
+    border: 1px solid rgba(107, 142, 111, 0.2);
+    margin-top: var(--spacing-md);
+    animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.total-classes-badge svg {
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+.courses-attendance-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-2xl);
+    opacity: 0;
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.4s;
+}
+
+.courses-attendance-list.visible {
+    opacity: 1;
+}
+
+.course-attendance-card {
+    padding: var(--spacing-2xl);
+    border: 1px solid rgba(107, 142, 111, 0.2);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: cardSlideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes cardSlideIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.course-attendance-card:hover {
+    box-shadow: 0 12px 40px rgba(107, 142, 111, 0.15);
+    border-color: rgba(107, 142, 111, 0.3);
+}
+
+.course-attendance-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 2px solid rgba(107, 142, 111, 0.15);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.course-attendance-name svg {
+    color: var(--color-primary);
+}
+
+.attendance-inputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.attendance-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.attendance-input-group label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.attendance-input-group label svg {
+    color: var(--color-primary);
+}
+
+.attendance-dual-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    justify-content: center;
+}
+
+.attendance-field {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    flex: 1;
+}
+
+.field-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.slash-separator {
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--color-text-tertiary);
+    margin: 0 var(--spacing-xs);
+}
+
+.attendance-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    justify-content: center;
+}
+
+.attendance-button {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--color-primary);
+    background: white;
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
+}
+
+.attendance-button:hover:not(:disabled) {
+    background: var(--color-primary);
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(107, 142, 111, 0.3);
+}
+
+.attendance-button:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.attendance-button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.attendance-input {
+    width: 80px;
+    padding: var(--spacing-md);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    background: white;
+    color: var(--color-text-primary);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.attendance-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(107, 142, 111, 0.1);
+}
+
+.attendance-input::-webkit-outer-spin-button,
+.attendance-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.attendance-input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.initial-attendance-footer {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--spacing-lg);
+    position: sticky;
+    bottom: var(--spacing-lg);
+    z-index: 10;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.6s;
+}
+
+.initial-attendance-footer.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.skip-button {
+    padding: var(--spacing-md) var(--spacing-xl);
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-primary);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.skip-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--color-primary);
+    transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: -1;
+}
+
+.skip-button:hover::before {
+    left: 0;
+}
+
+.skip-button:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(107, 142, 111, 0.2);
+}
+
+.continue-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    font-size: 18px;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+    .initial-attendance-container {
+        padding: var(--spacing-xl) var(--spacing-md);
+    }
+
+    .course-attendance-card {
+        padding: var(--spacing-lg);
+    }
+
+    .course-attendance-name {
+        font-size: 18px;
+    }
+
+    .attendance-inputs {
+        grid-template-columns: 1fr;
+    }
+
+    .initial-attendance-footer {
+        grid-template-columns: 1fr;
+    }
+
+    .skip-button {
+        order: 2;
+    }
+
+    .continue-button {
+        order: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .attendance-button {
+        width: 32px;
+        height: 32px;
+    }
+
+    .attendance-button svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .attendance-input {
+        width: 70px;
+        font-size: 18px;
+    }
+}

@@ -1,0 +1,323 @@
+.today-screen {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--spacing-2xl) var(--spacing-lg);
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Header */
+.today-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-2xl);
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.today-header.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.header-icon-wrapper {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(107, 142, 111, 0.15), rgba(143, 188, 148, 0.15));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.header-icon {
+    color: var(--color-primary);
+}
+
+.today-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--color-text-primary);
+    margin-bottom: 4px;
+    line-height: 1.2;
+    background: linear-gradient(135deg, var(--color-text-primary), var(--color-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.today-subtitle {
+    font-size: 16px;
+    color: var(--color-text-secondary);
+    font-weight: 600;
+}
+
+.attendance-badge {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background: linear-gradient(135deg, rgba(107, 142, 111, 0.15), rgba(143, 188, 148, 0.15));
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(107, 142, 111, 0.2);
+    color: var(--color-primary);
+    font-size: 14px;
+    font-weight: 700;
+    margin-left: auto;
+}
+
+.attendance-badge svg {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* Empty State */
+.empty-state {
+    padding: var(--spacing-2xl);
+    text-align: center;
+    border: 1px solid rgba(107, 142, 111, 0.2);
+    opacity: 0;
+    transform: scale(0.95);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+}
+
+.empty-state.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.empty-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto var(--spacing-lg);
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(107, 142, 111, 0.1), rgba(143, 188, 148, 0.1));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+}
+
+.empty-text {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.empty-subtext {
+    font-size: 15px;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+}
+
+/* Classes List */
+.classes-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-2xl);
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+}
+
+.classes-list.visible {
+    opacity: 1;
+}
+
+.class-item {
+    padding: var(--spacing-xl);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(107, 142, 111, 0.15);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideUpCard 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideUpCard {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.class-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(107, 142, 111, 0.15);
+    border-color: rgba(107, 142, 111, 0.3);
+}
+
+.class-item.attended {
+    background: linear-gradient(135deg, rgba(107, 142, 111, 0.05), rgba(143, 188, 148, 0.05));
+    border-color: rgba(107, 142, 111, 0.25);
+}
+
+.class-type-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.class-type-icon.l {
+    background: linear-gradient(135deg, rgba(107, 142, 111, 0.15), rgba(143, 188, 148, 0.15));
+    color: #6B8E6F;
+}
+
+.class-type-icon.t {
+    background: linear-gradient(135deg, rgba(107, 142, 111, 0.12), rgba(143, 188, 148, 0.12));
+    color: var(--color-primary);
+}
+
+.class-type-icon.p {
+    background: linear-gradient(135deg, rgba(107, 142, 111, 0.1), rgba(143, 188, 148, 0.1));
+    color: #6B8E6F;
+}
+
+.class-item:hover .class-type-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.class-info {
+    flex: 1;
+}
+
+.class-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 4px;
+}
+
+.class-type {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.checkbox-wrapper {
+    flex-shrink: 0;
+}
+
+.check-icon {
+    color: var(--color-text-tertiary);
+    transition: all 0.3s ease;
+}
+
+.check-icon.checked {
+    color: var(--color-primary);
+    animation: checkBounce 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes checkBounce {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.class-item:hover .check-icon:not(.checked) {
+    color: var(--color-primary);
+    opacity: 0.5;
+}
+
+/* Save Button */
+.save-button-container {
+    position: sticky;
+    bottom: var(--spacing-lg);
+    z-index: 10;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.5s;
+}
+
+.save-button-container.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.save-button-container .btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+    .today-screen {
+        padding: var(--spacing-xl) var(--spacing-md);
+    }
+
+    .header-icon-wrapper {
+        width: 52px;
+        height: 52px;
+    }
+
+    .header-icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    .today-title {
+        font-size: 28px;
+    }
+
+    .today-subtitle {
+        font-size: 14px;
+    }
+
+    .today-header {
+        flex-wrap: wrap;
+    }
+
+    .attendance-badge {
+        margin-left: 0;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .class-item {
+        padding: var(--spacing-lg);
+    }
+
+    .class-type-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .save-button-container {
+        bottom: calc(88px + var(--spacing-md));
+    }
+}

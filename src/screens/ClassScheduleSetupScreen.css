@@ -1,0 +1,188 @@
+.course-schedule-screen {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--spacing-2xl) var(--spacing-lg);
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Floating Background */
+.course-schedule-screen::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -15%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(107, 142, 111, 0.12), transparent 70%);
+    border-radius: 50%;
+    animation: floatSlow 25s ease-in-out infinite;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.course-schedule-screen::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: -15%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(143, 188, 148, 0.08), transparent 70%);
+    border-radius: 50%;
+    animation: floatSlow 20s ease-in-out infinite reverse;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes floatSlow {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(30px, -30px) scale(1.05);
+    }
+}
+
+.courses-schedule-list {
+    margin-bottom: var(--spacing-2xl);
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+}
+
+.courses-schedule-list.visible {
+    opacity: 1;
+}
+
+.course-schedule-card {
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-lg);
+    border: 1px solid rgba(107, 142, 111, 0.2);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideUpCard 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideUpCard {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.course-schedule-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(107, 142, 111, 0.15);
+    border-color: rgba(107, 142, 111, 0.3);
+}
+
+.course-schedule-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-lg);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.course-schedule-name svg {
+    color: var(--color-primary);
+}
+
+.class-type-schedule {
+    margin-bottom: var(--spacing-md);
+}
+
+.class-type-schedule:last-child {
+    margin-bottom: 0;
+}
+
+.class-type-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+}
+
+.class-type-icon {
+    color: var(--color-primary);
+}
+
+.class-type-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.selected-days-count {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: 4px var(--spacing-sm);
+    background: linear-gradient(135deg, rgba(107, 142, 111, 0.1), rgba(143, 188, 148, 0.1));
+    border-radius: var(--radius-md);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.selected-days-count svg {
+    width: 14px;
+    height: 14px;
+}
+
+.days-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--spacing-xs);
+}
+
+.day-button {
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-md);
+    border: 2px solid var(--color-border);
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.day-button:hover {
+    background: rgba(107, 142, 111, 0.08);
+    border-color: var(--color-primary);
+    color: var(--color-text-primary);
+}
+
+.day-button.selected {
+    background: linear-gradient(135deg, rgba(107, 142, 111, 0.95), rgba(143, 188, 148, 0.95));
+    border-color: var(--color-primary);
+    color: white;
+    box-shadow: 0 2px 8px rgba(107, 142, 111, 0.3);
+}
+
+.day-button.selected:hover {
+    background: linear-gradient(135deg, var(--color-primary), rgba(143, 188, 148, 1));
+}
+
+@media (max-width: 767px) {
+    .course-schedule-screen {
+        padding: var(--spacing-xl) var(--spacing-md);
+    }
+
+    .course-schedule-name {
+        font-size: 18px;
+    }
+
+    .days-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}

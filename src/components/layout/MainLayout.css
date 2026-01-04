@@ -1,0 +1,27 @@
+.main-layout {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+}
+
+.main-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--spacing-lg);
+    padding-bottom: calc(var(--spacing-lg) + 88px);
+    /* Space for bottom nav on mobile */
+}
+
+@media (min-width: 768px) {
+    .main-content {
+        margin-left: 240px;
+        /* Sidebar width */
+        padding-bottom: var(--spacing-lg);
+    }
+}
+
+@media (min-width: 1024px) {
+    .main-content {
+        padding: var(--spacing-xl);
+    }
+}

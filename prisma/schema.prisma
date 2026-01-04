@@ -1,0 +1,104 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("POSTGRES_PRISMA_URL")
+  directUrl = env("POSTGRES_URL_NON_POOLING")
+}
+
+// User model - stores Microsoft-authenticated users
+model User {
+  id                     String   @id @default(cuid())
+  email                  String   @unique
+  name                   String?
+  microsoftId            String   @unique
+  selectedSemester       Int?
+  semesterStartDate      String?
+  semesterEndDate        String?
+  hasCompletedOnboarding Boolean  @default(false)
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  // Relations
+  holidayConfig     HolidayConfig?
+  userCourses       UserCourse[]
+  classSchedules    ClassSchedule[]
+  attendanceRecords AttendanceRecord[]
+}
+
+// Holiday configuration per user
+model HolidayConfig {
+  id        String @id @default(cuid())
+  userId    String @unique
+  monday    Int    @default(0)
+  tuesday   Int    @default(0)
+  wednesday Int    @default(0)
+  thursday  Int    @default(0)
+  friday    Int    @default(0)
+  saturday  Int    @default(0)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Courses available in curriculum
+model Course {
+  id       String @id
+  title    String
+  credits  Int
+  semester Int
+  L        Int    @default(0) // Lectures per week
+  T        Int    @default(0) // Tutorials per week
+  P        Int    @default(0) // Practicals per week
+
+  userCourses       UserCourse[]
+  classSchedules    ClassSchedule[]
+  attendanceRecords AttendanceRecord[]
+}
+
+// Junction table for user-course relationship
+model UserCourse {
+  id       String @id @default(cuid())
+  userId   String
+  courseId String
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+}
+
+// Class schedule - which days a user has which classes
+model ClassSchedule {
+  id       String   @id @default(cuid())
+  userId   String
+  courseId String
+  type     String   // 'L', 'T', or 'P'
+  days     String[] // ['monday', 'tuesday', etc.]
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId, type])
+}
+
+// Attendance records
+model AttendanceRecord {
+  id        String   @id @default(cuid())
+  userId    String
+  courseId  String
+  type      String   // 'L', 'T', or 'P'
+  date      String   // ISO date string
+  attended  Boolean
+  timestamp DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@index([userId, courseId])
+  @@index([userId, date])
+}

@@ -1,0 +1,13 @@
+.btn {
+    /* Styles defined in index.css */
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.btn:disabled:hover {
+    transform: none !important;
+}

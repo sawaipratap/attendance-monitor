@@ -1,0 +1,114 @@
+.settings-container {
+    max-width: 800px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: var(--spacing-lg);
+}
+
+.settings-header {
+    margin-bottom: var(--spacing-xl);
+}
+
+.back-button {
+    background: transparent;
+    border: none;
+    color: var(--color-text-secondary);
+    font-size: 16px;
+    cursor: pointer;
+    padding: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    transition: all var(--transition-fast);
+}
+
+.back-button:hover {
+    color: var(--color-text-primary);
+}
+
+.settings-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.settings-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.settings-section {
+    padding: var(--spacing-xl);
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-lg) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.setting-item:last-child {
+    border-bottom: none;
+}
+
+.setting-info h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.setting-info p {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+}
+
+.danger-button {
+    background: var(--color-danger);
+    color: white;
+    border: none;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.danger-button:hover {
+    background: #a04040;
+    transform: scale(1.02);
+}
+
+.about-text {
+    font-size: 16px;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.about-subtext {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+}
+
+@media (max-width: 767px) {
+    .setting-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-md);
+    }
+
+    .setting-item .btn,
+    .danger-button {
+        width: 100%;
+    }
+}

@@ -1,0 +1,39 @@
+.profile-screen {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.profile-header {
+    margin-bottom: var(--spacing-xl);
+}
+
+.profile-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 4px;
+}
+
+.profile-subtitle {
+    font-size: 16px;
+    color: var(--color-text-secondary);
+}
+
+.coming-soon-card {
+    padding: var(--spacing-2xl);
+    text-align: center;
+}
+
+.coming-soon-icon {
+    font-size: 64px;
+    margin-bottom: var(--spacing-lg);
+}
+
+.coming-soon-card h2 {
+    font-size: 24px;
+    margin-bottom: var(--spacing-md);
+}
+
+.coming-soon-card p {
+    font-size: 16px;
+}

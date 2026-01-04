@@ -1,0 +1,256 @@
+.holidays-card {
+    padding: var(--spacing-2xl);
+    margin-bottom: var(--spacing-2xl);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.4s;
+    border: 1px solid rgba(107, 142, 111, 0.2);
+}
+
+.holidays-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.holidays-header {
+    margin-bottom: var(--spacing-xl);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.total-holidays {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-xl);
+    background: linear-gradient(135deg, rgba(107, 142, 111, 0.1), rgba(143, 188, 148, 0.1));
+    border-radius: var(--radius-lg);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-primary);
+    border: 1px solid rgba(107, 142, 111, 0.2);
+}
+
+.total-holidays svg {
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+
+    0%,
+    100% {
+        transform: rotate(0deg) scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: rotate(180deg) scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+.holidays-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.holiday-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-lg);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: slideInRight 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    border: 1px solid rgba(107, 142, 111, 0.1);
+}
+
+@keyframes slideInRight {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.holiday-row:hover {
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 4px 16px rgba(107, 142, 111, 0.1);
+    border-color: rgba(107, 142, 111, 0.2);
+}
+
+.holiday-day-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.holiday-label {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.holiday-short-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.holiday-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    justify-content: center;
+}
+
+.holiday-button {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--color-primary);
+    background: white;
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
+}
+
+.holiday-button:hover:not(:disabled) {
+    background: var(--color-primary);
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(107, 142, 111, 0.3);
+}
+
+.holiday-button:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.holiday-button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.holiday-input {
+    width: 80px;
+    padding: var(--spacing-md);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    background: white;
+    color: var(--color-text-primary);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.holiday-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(107, 142, 111, 0.1);
+}
+
+/* Remove spinner arrows for number input */
+.holiday-input::-webkit-outer-spin-button,
+.holiday-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.holiday-input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.holiday-visual {
+    height: 6px;
+    background: rgba(107, 142, 111, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+}
+
+.holiday-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #6B8E6F, #8FBC94);
+    border-radius: 3px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.holiday-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+    .holidays-card {
+        padding: var(--spacing-lg);
+    }
+
+    .holiday-row {
+        padding: var(--spacing-md);
+    }
+
+    .holiday-label {
+        font-size: 16px;
+    }
+
+    .holiday-input {
+        width: 70px;
+        font-size: 18px;
+    }
+
+    .holiday-button {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+@media (max-width: 480px) {
+    .holiday-controls {
+        gap: var(--spacing-sm);
+    }
+
+    .holiday-input {
+        width: 60px;
+        padding: var(--spacing-sm);
+    }
+
+    .holiday-button {
+        width: 32px;
+        height: 32px;
+    }
+
+    .holiday-button svg {
+        width: 16px;
+        height: 16px;
+    }
+}
