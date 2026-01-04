@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { TrendingUp, Award, Flame, Calendar, ArrowUp, ArrowDown, Minus } from 'lucide-react';
+import { TrendingUp, Award, Flame, ArrowUp, ArrowDown, Minus } from 'lucide-react';
 import { GradientBackground } from '../components/GradientBackground';
 import { GlassCard } from '../components/GlassCard';
 import { TrendChart } from '../components/TrendChart';

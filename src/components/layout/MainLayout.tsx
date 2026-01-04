@@ -1,7 +1,6 @@
 'use client'
 
 import React, { ReactNode } from 'react';
-import { usePathname } from 'next/navigation';
 import { Sidebar } from './Sidebar';
 import { BottomNav } from './BottomNav';
 import { GradientBackground } from '../GradientBackground';
@@ -12,7 +11,6 @@ interface MainLayoutProps {
 }
 
 export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
-    const pathname = usePathname();
     const [isMobile, setIsMobile] = React.useState(false);
 
     React.useEffect(() => {

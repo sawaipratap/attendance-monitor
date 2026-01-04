@@ -7,7 +7,7 @@ import { GlassCard } from '../components/GlassCard';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { Logo } from '../components/Logo';
 import { getCoursesForSemester } from '../data/curriculum';
-import { ClassSchedule, Course, WeekDay } from '../types';
+import { ClassSchedule, WeekDay } from '../types';
 import { Clock, BookOpen, Calendar, CheckCircle, Sparkles } from 'lucide-react';
 import { getOnboardingState } from './OnboardingScreens';
 import './ClassScheduleSetupScreen.css';

@@ -43,7 +43,7 @@ export const calculateWeeklyTrends = (
     attendanceRecords: AttendanceRecord[],
     semesterStartDate: string,
     semesterEndDate: string,
-    holidays: HolidayConfig
+    _holidays: HolidayConfig
 ): WeeklyTrend[] => {
     const semesterStart = new Date(semesterStartDate);
     const semesterEnd = new Date(semesterEndDate);
@@ -109,7 +109,7 @@ export const calculateMonthlyTrends = (
     attendanceRecords: AttendanceRecord[],
     semesterStartDate: string,
     semesterEndDate: string,
-    holidays: HolidayConfig
+    _holidays: HolidayConfig
 ): MonthlyTrend[] => {
     const semesterStart = new Date(semesterStartDate);
     const semesterEnd = new Date(semesterEndDate);
@@ -181,7 +181,7 @@ export const calculateTrendData = (
     attendanceRecords: AttendanceRecord[],
     semesterStartDate: string,
     semesterEndDate: string,
-    holidays: HolidayConfig
+    _holidays: HolidayConfig
 ): TrendData => {
     const weeklyTrends = calculateWeeklyTrends(
         course,
@@ -189,7 +189,7 @@ export const calculateTrendData = (
         attendanceRecords,
         semesterStartDate,
         semesterEndDate,
-        holidays
+        _holidays
     );
 
     const monthlyTrends = calculateMonthlyTrends(
@@ -198,7 +198,7 @@ export const calculateTrendData = (
         attendanceRecords,
         semesterStartDate,
         semesterEndDate,
-        holidays
+        _holidays
     );
 
     let direction: 'improving' | 'declining' | 'stable' = 'stable';
@@ -228,12 +228,12 @@ export const calculateTrendData = (
 
 // Calculate overall trends for all courses
 export const calculateOverallWeeklyTrends = (
-    courses: Course[],
-    classSchedules: ClassSchedule[],
+    _courses: Course[],
+    _classSchedules: ClassSchedule[],
     attendanceRecords: AttendanceRecord[],
     semesterStartDate: string,
     semesterEndDate: string,
-    holidays: HolidayConfig
+    _holidays: HolidayConfig
 ): WeeklyTrend[] => {
     const semesterStart = new Date(semesterStartDate);
     const semesterEnd = new Date(semesterEndDate);

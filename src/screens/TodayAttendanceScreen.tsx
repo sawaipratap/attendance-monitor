@@ -7,7 +7,7 @@ import { getUserConfig, getClassSchedules, getAttendanceRecords, saveAttendanceR
 import { getCoursesForSemester } from '../data/curriculum';
 import { getClassesForDate } from '../utils/calculator';
 import { analytics } from '../utils/analytics';
-import { Course, AttendanceRecord } from '../types';
+import { AttendanceRecord } from '../types';
 import './TodayAttendanceScreen.css';
 
 interface ClassAttendance {
