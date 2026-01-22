@@ -74,3 +74,91 @@ export const clearAllData = (): void => {
         console.error('Error clearing data:', error);
     }
 };
+
+// Parsed Courses (from timetable image upload)
+const PARSED_COURSES_KEY = 'attendanceMonitor_parsedCourses';
+
+export interface StoredCourse {
+    id: string;
+    title: string;
+    L: number;
+    T: number;
+    P: number;
+    TC: number;
+    schedule?: {
+        day: string;
+        startTime: string;
+        endTime: string;
+        roomNumber?: string;
+        type: 'L' | 'T' | 'P';
+    }[];
+}
+
+export const getParsedCourses = (): StoredCourse[] => {
+    try {
+        const data = localStorage.getItem(PARSED_COURSES_KEY);
+        return data ? JSON.parse(data) : [];
+    } catch (error) {
+        console.error('Error reading parsed courses:', error);
+        return [];
+    }
+};
+
+export const saveParsedCourses = (courses: StoredCourse[]): void => {
+    try {
+        localStorage.setItem(PARSED_COURSES_KEY, JSON.stringify(courses));
+    } catch (error) {
+        console.error('Error saving parsed courses:', error);
+    }
+};
+
+// Helper to get courses - returns parsed courses if available, falls back to empty array
+export const getUserCourses = (): StoredCourse[] => {
+    return getParsedCourses();
+};
+
+// Get today's classes with times from parsed schedule
+export const getTodaysClasses = (): {
+    courseId: string;
+    courseName: string;
+    type: 'L' | 'T' | 'P';
+    startTime: string;
+    endTime: string;
+    roomNumber?: string;
+}[] => {
+    const courses = getParsedCourses();
+    const today = new Date();
+    const dayNames = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+    const currentDay = dayNames[today.getDay()];
+
+    const todaysClasses: {
+        courseId: string;
+        courseName: string;
+        type: 'L' | 'T' | 'P';
+        startTime: string;
+        endTime: string;
+        roomNumber?: string;
+    }[] = [];
+
+    courses.forEach(course => {
+        if (course.schedule) {
+            course.schedule.forEach(slot => {
+                if (slot.day.toLowerCase() === currentDay) {
+                    todaysClasses.push({
+                        courseId: course.id,
+                        courseName: course.title,
+                        type: slot.type,
+                        startTime: slot.startTime,
+                        endTime: slot.endTime,
+                        roomNumber: slot.roomNumber,
+                    });
+                }
+            });
+        }
+    });
+
+    // Sort by start time
+    todaysClasses.sort((a, b) => a.startTime.localeCompare(b.startTime));
+
+    return todaysClasses;
+};

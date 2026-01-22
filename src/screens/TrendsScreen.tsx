@@ -3,8 +3,7 @@ import { TrendingUp, Award, Flame, ArrowUp, ArrowDown, Minus } from 'lucide-reac
 import { GradientBackground } from '../components/GradientBackground';
 import { GlassCard } from '../components/GlassCard';
 import { TrendChart } from '../components/TrendChart';
-import { getUserConfig, getClassSchedules, getAttendanceRecords } from '../utils/storage';
-import { getCoursesForSemester } from '../data/curriculum';
+import { getUserConfig, getClassSchedules, getAttendanceRecords, getUserCourses } from '../utils/storage';
 import {
     calculateOverallWeeklyTrends,
     calculateTrendData,
@@ -34,7 +33,7 @@ export const TrendsScreen: React.FC = () => {
 
         if (!config) return;
 
-        const courses = getCoursesForSemester(config.selectedSemester)?.courses || [];
+        const courses = getUserCourses();
 
         const overall = calculateOverallWeeklyTrends(
             courses,
@@ -91,7 +90,7 @@ export const TrendsScreen: React.FC = () => {
 
     const bestWeek = getBestWeek();
     const currentStreak = getCurrentStreak();
-    const courses = getCoursesForSemester(getUserConfig()?.selectedSemester || 5)?.courses || [];
+    const courses = getUserCourses();
 
     return (
         <GradientBackground>

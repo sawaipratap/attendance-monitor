@@ -3,9 +3,7 @@ import { Calendar, BookOpen, Clock, CheckCircle, Circle, Sparkles } from 'lucide
 import { GradientBackground } from '../components/GradientBackground';
 import { GlassCard } from '../components/GlassCard';
 import { PrimaryButton } from '../components/PrimaryButton';
-import { getUserConfig, getClassSchedules, getAttendanceRecords, saveAttendanceRecords } from '../utils/storage';
-import { getCoursesForSemester } from '../data/curriculum';
-import { getClassesForDate } from '../utils/calculator';
+import { getUserConfig, getAttendanceRecords, saveAttendanceRecords, getTodaysClasses } from '../utils/storage';
 import { analytics } from '../utils/analytics';
 import { AttendanceRecord } from '../types';
 import './TodayAttendanceScreen.css';
@@ -14,6 +12,9 @@ interface ClassAttendance {
     courseId: string;
     courseName: string;
     type: 'L' | 'T' | 'P';
+    startTime: string;
+    endTime: string;
+    roomNumber?: string;
     attended: boolean;
 }
 
@@ -42,37 +43,37 @@ export const TodayAttendanceScreen: React.FC = () => {
 
     const loadTodaysClasses = () => {
         const config = getUserConfig();
-        const schedules = getClassSchedules();
         const records = getAttendanceRecords();
 
         if (!config) return;
 
-        const courses = getCoursesForSemester(config.selectedSemester)?.courses || [];
+        const scheduled = getTodaysClasses();
         const today = new Date().toISOString().split('T')[0];
-        const scheduled = getClassesForDate(today, courses, schedules);
-
         const todayRecords = records.filter(r => r.date === today);
 
-        const classesWithAttendance = scheduled.map(cls => ({
+        const classesWithAttendance: ClassAttendance[] = scheduled.map(cls => ({
             courseId: cls.courseId,
             courseName: cls.courseName,
             type: cls.type,
+            startTime: cls.startTime,
+            endTime: cls.endTime,
+            roomNumber: cls.roomNumber,
             attended: todayRecords.find(r => r.courseId === cls.courseId && r.type === cls.type)?.attended || false,
         }));
 
         setTodaysClasses(classesWithAttendance);
 
-        if (todayRecords.length === scheduled.length) {
+        if (todayRecords.length === scheduled.length && scheduled.length > 0) {
             setSaved(true);
         }
     };
 
     const toggleAttendance = (index: number) => {
-        setTodaysClasses(prev => {
-            const updated = [...prev];
-            updated[index].attended = !updated[index].attended;
-            return updated;
-        });
+        setTodaysClasses(prev =>
+            prev.map((cls, i) =>
+                i === index ? { ...cls, attended: !cls.attended } : cls
+            )
+        );
         setSaved(false);
     };
 
@@ -152,7 +153,7 @@ export const TodayAttendanceScreen: React.FC = () => {
                         const Icon = classTypeIcons[cls.type];
                         return (
                             <GlassCard
-                                key={`${cls.courseId}-${cls.type}`}
+                                key={`${cls.courseId}-${cls.type}-${cls.startTime}`}
                                 className={`class-item ${cls.attended ? 'attended' : ''}`}
                                 onClick={() => toggleAttendance(index)}
                                 style={{ animationDelay: `${index * 0.08}s` }}
@@ -162,7 +163,16 @@ export const TodayAttendanceScreen: React.FC = () => {
                                 </div>
                                 <div className="class-info">
                                     <h3 className="class-name">{cls.courseName}</h3>
-                                    <p className="class-type">{classTypeLabels[cls.type]}</p>
+                                    <div className="class-meta">
+                                        <span className="class-type">{classTypeLabels[cls.type]}</span>
+                                        <span className="class-time">
+                                            <Clock size={12} />
+                                            {cls.startTime} - {cls.endTime}
+                                        </span>
+                                        {cls.roomNumber && (
+                                            <span className="class-room">{cls.roomNumber}</span>
+                                        )}
+                                    </div>
                                 </div>
                                 <div className="checkbox-wrapper">
                                     {cls.attended ? (

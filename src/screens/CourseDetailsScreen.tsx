@@ -6,8 +6,7 @@ import { X } from 'lucide-react';
 import { GradientBackground } from '../components/GradientBackground';
 import { GlassCard } from '../components/GlassCard';
 import { ProgressRing } from '../components/ProgressRing';
-import { getUserConfig, getClassSchedules, getAttendanceRecords } from '../utils/storage';
-import { getCoursesForSemester } from '../data/curriculum';
+import { getUserConfig, getClassSchedules, getAttendanceRecords, getUserCourses } from '../utils/storage';
 import { calculateCourseStats } from '../utils/calculator';
 import { CourseStats } from '../types';
 import './CourseDetailsScreen.css';
@@ -31,7 +30,7 @@ export const CourseDetailsScreen: React.FC<CourseDetailsScreenProps> = ({ course
         const config = getUserConfig();
         if (!config || !courseId) return;
 
-        const courses = getCoursesForSemester(config.selectedSemester)?.courses || [];
+        const courses = getUserCourses();
         const course = courses.find(c => c.id === courseId);
         if (!course) return;
 

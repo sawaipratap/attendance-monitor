@@ -113,3 +113,18 @@ export interface AnalyticsSession {
     endTime?: number;
     events: AnalyticsEvent[];
 }
+
+// Parsed Timetable Types (for AI-based schedule extraction)
+export interface ParsedClass {
+    courseName: string;
+    day: string;
+    startTime: string;  // HH:MM format
+    endTime: string;    // HH:MM format
+    roomNumber?: string;
+    type: 'L' | 'T' | 'P';
+}
+
+export interface ParsedTimetable {
+    classes: ParsedClass[];
+    error?: string;
+}

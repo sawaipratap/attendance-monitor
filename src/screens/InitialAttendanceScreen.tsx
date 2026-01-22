@@ -6,8 +6,7 @@ import { GradientBackground } from '../components/GradientBackground';
 import { GlassCard } from '../components/GlassCard';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { Logo } from '../components/Logo';
-import { getCoursesForSemester } from '../data/curriculum';
-import { saveUserConfig, saveClassSchedules, saveAttendanceRecords } from '../utils/storage';
+import { saveUserConfig, saveClassSchedules, saveAttendanceRecords, getParsedCourses, StoredCourse } from '../utils/storage';
 import { AttendanceRecord, UserConfig } from '../types';
 import { CheckCircle, BookOpen, Calendar, Clock, Plus, Minus, Sparkles } from 'lucide-react';
 import { getOnboardingState } from './OnboardingScreens';
@@ -31,7 +30,8 @@ export const InitialAttendanceScreen: React.FC = () => {
     const [isVisible, setIsVisible] = useState(false);
 
     const semester = state?.semester || 5;
-    const courses = getCoursesForSemester(semester)?.courses || [];
+    // Use parsed courses from session state (set during timetable upload) or from storage
+    const courses = state?.parsedCourses || getParsedCourses();
 
     const [attendance, setAttendance] = useState<Record<string, {
         L: { attended: number; total: number };
@@ -43,7 +43,7 @@ export const InitialAttendanceScreen: React.FC = () => {
             T: { attended: number; total: number };
             P: { attended: number; total: number };
         }> = {};
-        courses.forEach(course => {
+        courses.forEach((course: StoredCourse) => {
             initial[course.id] = {
                 L: { attended: 0, total: 0 },
                 T: { attended: 0, total: 0 },
@@ -299,7 +299,7 @@ export const InitialAttendanceScreen: React.FC = () => {
                     </div>
 
                     <div className={`courses-attendance-list ${isVisible ? 'visible' : ''}`}>
-                        {courses.map((course, index) => (
+                        {courses.map((course: StoredCourse, index: number) => (
                             <GlassCard
                                 key={course.id}
                                 className="course-attendance-card"

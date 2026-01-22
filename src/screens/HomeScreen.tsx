@@ -6,18 +6,17 @@ import { Settings, TrendingUp, BookOpen, CheckCircle } from 'lucide-react';
 import { GradientBackground } from '../components/GradientBackground';
 import { GlassCard } from '../components/GlassCard';
 import { CourseCard } from '../components/CourseCard';
-import { getUserConfig, getClassSchedules, getAttendanceRecords } from '../utils/storage';
-import { getCoursesForSemester } from '../data/curriculum';
-import { calculateCourseStats, calculateOverallStats, formatPercentage } from '../utils/calculator';
+import { getUserConfig, getAttendanceRecords, getUserCourses, StoredCourse } from '../utils/storage';
+import { calculateCourseStatsFromParsed, calculateOverallStats, formatPercentage } from '../utils/calculator';
 import { analytics } from '../utils/analytics';
-import { Course, CourseStats } from '../types';
+import { CourseStats } from '../types';
 import './HomeScreen.css';
 
 export const HomeScreen: React.FC = () => {
     const router = useRouter();
     const [courseStats, setCourseStats] = useState<CourseStats[]>([]);
     const [semester, setSemester] = useState(1);
-    const [courses, setCourses] = useState<Course[]>([]);
+    const [courses, setCourses] = useState<StoredCourse[]>([]);
     const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
@@ -29,7 +28,6 @@ export const HomeScreen: React.FC = () => {
 
     const loadData = () => {
         const config = getUserConfig();
-        const schedules = getClassSchedules();
         const records = getAttendanceRecords();
 
         if (!config) {
@@ -38,14 +36,14 @@ export const HomeScreen: React.FC = () => {
             return;
         }
 
-        const semesterCourses = getCoursesForSemester(config.selectedSemester)?.courses || [];
+        // Use parsed courses from storage instead of hardcoded curriculum
+        const parsedCourses = getUserCourses();
         setSemester(config.selectedSemester);
-        setCourses(semesterCourses);
+        setCourses(parsedCourses);
 
-        const stats = semesterCourses.map(course =>
-            calculateCourseStats(
+        const stats = parsedCourses.map(course =>
+            calculateCourseStatsFromParsed(
                 course,
-                schedules,
                 records,
                 config.semesterStartDate,
                 config.semesterEndDate,

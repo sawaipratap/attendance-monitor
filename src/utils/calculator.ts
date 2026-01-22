@@ -217,3 +217,121 @@ export const getStatusColor = (status: 'safe' | 'warning' | 'danger'): string =>
         case 'danger': return '#EF4444'; // Red
     }
 };
+
+// Calculate stats from StoredCourse (parsed timetable format)
+export const calculateCourseStatsFromParsed = (
+    course: { id: string; L: number; T: number; P: number; schedule?: { day: string; type: 'L' | 'T' | 'P' }[] },
+    attendanceRecords: AttendanceRecord[],
+    startDate: string,
+    endDate: string,
+    holidays: HolidayConfig
+): CourseStats => {
+    // Count how many times each type appears on each day from the schedule
+    const scheduleByTypeAndDay: Record<'L' | 'T' | 'P', string[]> = {
+        L: [],
+        T: [],
+        P: [],
+    };
+
+    if (course.schedule) {
+        course.schedule.forEach(slot => {
+            const day = slot.day.toLowerCase();
+            if (!scheduleByTypeAndDay[slot.type].includes(day)) {
+                scheduleByTypeAndDay[slot.type].push(day);
+            }
+        });
+    }
+
+    // Count occurrences of each day in the date range
+    const countDayOccurrences = (days: string[], start: string, end: string): number => {
+        if (days.length === 0) return 0;
+
+        const startD = new Date(start);
+        const endD = new Date(end);
+        const dayNames = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+        let count = 0;
+
+        const current = new Date(startD);
+        while (current <= endD) {
+            const dayName = dayNames[current.getDay()];
+            if (days.includes(dayName)) {
+                count++;
+            }
+            current.setDate(current.getDate() + 1);
+        }
+
+        // Subtract total holidays proportionally
+        days.forEach(day => {
+            const holidayCount = holidays[day as keyof HolidayConfig] || 0;
+            count = Math.max(0, count - holidayCount);
+        });
+
+        return count;
+    };
+
+    const today = new Date();
+    const todayStr = today.toISOString().split('T')[0];
+    const start = new Date(startDate);
+
+    // Calculate totals for entire semester
+    const totalLectures = countDayOccurrences(scheduleByTypeAndDay.L, startDate, endDate);
+    const totalTutorials = countDayOccurrences(scheduleByTypeAndDay.T, startDate, endDate);
+    const totalPracticals = countDayOccurrences(scheduleByTypeAndDay.P, startDate, endDate);
+
+    // Calculate classes held so far
+    const heldLectures = today >= start ? countDayOccurrences(scheduleByTypeAndDay.L, startDate, todayStr) : 0;
+    const heldTutorials = today >= start ? countDayOccurrences(scheduleByTypeAndDay.T, startDate, todayStr) : 0;
+    const heldPracticals = today >= start ? countDayOccurrences(scheduleByTypeAndDay.P, startDate, todayStr) : 0;
+
+    // Calculate attended from records
+    const courseRecords = attendanceRecords.filter(r => r.courseId === course.id);
+    const attendedLectures = courseRecords.filter(r => r.type === 'L' && r.attended).length;
+    const attendedTutorials = courseRecords.filter(r => r.type === 'T' && r.attended).length;
+    const attendedPracticals = courseRecords.filter(r => r.type === 'P' && r.attended).length;
+
+    // Calculate overall stats
+    const totalClasses = totalLectures + totalTutorials + totalPracticals;
+    const heldClasses = heldLectures + heldTutorials + heldPracticals;
+    const totalAttended = attendedLectures + attendedTutorials + attendedPracticals;
+
+    // Current percentage based on classes held so far
+    const currentPercentage = heldClasses > 0 ? (totalAttended / heldClasses) * 100 : 100;
+
+    // Overall percentage based on total semester classes
+    const overallPercentage = totalClasses > 0 ? (totalAttended / totalClasses) * 100 : 100;
+
+    // Calculate minimum required for 75% overall
+    const minimumRequiredFor75 = Math.ceil(totalClasses * 0.75);
+    const classesNeededFor75 = Math.max(0, minimumRequiredFor75 - totalAttended);
+
+    // Calculate how many classes can be skipped while maintaining 75%
+    const canSkip = Math.max(0, totalAttended - minimumRequiredFor75);
+
+    // Determine status based on current percentage
+    let status: 'safe' | 'warning' | 'danger';
+    if (currentPercentage >= 80) {
+        status = 'safe';
+    } else if (currentPercentage >= 75) {
+        status = 'warning';
+    } else {
+        status = 'danger';
+    }
+
+    return {
+        courseId: course.id,
+        totalLectures,
+        attendedLectures,
+        totalTutorials,
+        attendedTutorials,
+        totalPracticals,
+        attendedPracticals,
+        totalClasses,
+        totalAttended,
+        heldClasses,
+        currentPercentage,
+        overallPercentage,
+        classesNeededFor75,
+        canSkip,
+        status,
+    };
+};

@@ -12,6 +12,7 @@
     "dependencies": {
         "@azure/msal-browser": "^4.27.0",
         "@azure/msal-react": "^3.0.23",
+        "@google/genai": "^1.38.0",
         "@prisma/client": "^5.22.0",
         "@vercel/postgres": "^0.10.0",
         "lucide-react": "^0.344.0",
