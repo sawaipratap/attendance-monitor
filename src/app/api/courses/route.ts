@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getCoursesForSemester } from '@/data/curriculum'
 
+// Force dynamic rendering - this route uses request.url
+export const dynamic = 'force-dynamic'
+
 // GET /api/courses - Get courses for a semester
 export async function GET(request: NextRequest) {
     try {

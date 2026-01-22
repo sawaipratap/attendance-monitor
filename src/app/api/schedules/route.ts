@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requireAuth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 
+// Force dynamic rendering - this route uses request.headers
+export const dynamic = 'force-dynamic'
+
 // GET /api/schedules - Get all class schedules for current user
 export async function GET(request: NextRequest) {
     try {

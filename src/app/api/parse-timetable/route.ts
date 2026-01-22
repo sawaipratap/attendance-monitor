@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { GoogleGenAI } from '@google/genai';
 
+// Force dynamic rendering - this route processes formData
+export const dynamic = 'force-dynamic';
+
 export interface ParsedClass {
     courseName: string;
     day: string;
