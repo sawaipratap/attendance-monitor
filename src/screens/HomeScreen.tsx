@@ -38,6 +38,13 @@ export const HomeScreen: React.FC = () => {
 
         // Use parsed courses from storage instead of hardcoded curriculum
         const parsedCourses = getUserCourses();
+
+        // If user has config but no courses, redirect to schedule setup
+        if (parsedCourses.length === 0) {
+            router.push('/onboarding/schedule');
+            return;
+        }
+
         setSemester(config.selectedSemester);
         setCourses(parsedCourses);
 
